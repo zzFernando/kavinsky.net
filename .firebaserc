@@ -1,6 +1,7 @@
 {
   "projects": {
-    "prod": "kavinsky-net"
+    "prod": "kavinsky-net",
+    "default": "kavinsky-net"
   },
   "targets": {},
   "etags": {}
