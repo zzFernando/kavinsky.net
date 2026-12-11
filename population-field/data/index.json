@@ -1,191 +1,254 @@
 [
  {
-  "id": "moons_42_low",
+  "id": "moons_ga_42",
   "task": "moons",
-  "seed": 42,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "ga",
+  "seed": 42
  },
  {
-  "id": "moons_42_reference",
+  "id": "moons_ga_7",
   "task": "moons",
-  "seed": 42,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "ga",
+  "seed": 7
  },
  {
-  "id": "moons_42_high",
+  "id": "moons_ga_123",
   "task": "moons",
-  "seed": 42,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "ga",
+  "seed": 123
  },
  {
-  "id": "moons_7_low",
+  "id": "moons_openes_42",
   "task": "moons",
-  "seed": 7,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "openes",
+  "seed": 42
  },
  {
-  "id": "moons_7_reference",
+  "id": "moons_openes_7",
   "task": "moons",
-  "seed": 7,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "openes",
+  "seed": 7
  },
  {
-  "id": "moons_7_high",
+  "id": "moons_openes_123",
   "task": "moons",
-  "seed": 7,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "openes",
+  "seed": 123
  },
  {
-  "id": "moons_123_low",
+  "id": "moons_cma_42",
   "task": "moons",
-  "seed": 123,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "cma",
+  "seed": 42
  },
  {
-  "id": "moons_123_reference",
+  "id": "moons_cma_7",
   "task": "moons",
-  "seed": 123,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "cma",
+  "seed": 7
  },
  {
-  "id": "moons_123_high",
+  "id": "moons_cma_123",
   "task": "moons",
-  "seed": 123,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "cma",
+  "seed": 123
  },
  {
-  "id": "blobs_42_low",
+  "id": "moons_sepcma_42",
+  "task": "moons",
+  "algo": "sepcma",
+  "seed": 42
+ },
+ {
+  "id": "moons_sepcma_7",
+  "task": "moons",
+  "algo": "sepcma",
+  "seed": 7
+ },
+ {
+  "id": "moons_sepcma_123",
+  "task": "moons",
+  "algo": "sepcma",
+  "seed": 123
+ },
+ {
+  "id": "moons_ga-low_42",
+  "task": "moons",
+  "algo": "ga-low",
+  "seed": 42
+ },
+ {
+  "id": "moons_ga-low_7",
+  "task": "moons",
+  "algo": "ga-low",
+  "seed": 7
+ },
+ {
+  "id": "moons_ga-low_123",
+  "task": "moons",
+  "algo": "ga-low",
+  "seed": 123
+ },
+ {
+  "id": "moons_ga-high_42",
+  "task": "moons",
+  "algo": "ga-high",
+  "seed": 42
+ },
+ {
+  "id": "moons_ga-high_7",
+  "task": "moons",
+  "algo": "ga-high",
+  "seed": 7
+ },
+ {
+  "id": "moons_ga-high_123",
+  "task": "moons",
+  "algo": "ga-high",
+  "seed": 123
+ },
+ {
+  "id": "blobs_ga_42",
   "task": "blobs",
-  "seed": 42,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "ga",
+  "seed": 42
  },
  {
-  "id": "blobs_42_reference",
+  "id": "blobs_ga_7",
   "task": "blobs",
-  "seed": 42,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "ga",
+  "seed": 7
  },
  {
-  "id": "blobs_42_high",
+  "id": "blobs_ga_123",
   "task": "blobs",
-  "seed": 42,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "ga",
+  "seed": 123
  },
  {
-  "id": "blobs_7_low",
+  "id": "blobs_openes_42",
   "task": "blobs",
-  "seed": 7,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "openes",
+  "seed": 42
  },
  {
-  "id": "blobs_7_reference",
+  "id": "blobs_openes_7",
   "task": "blobs",
-  "seed": 7,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "openes",
+  "seed": 7
  },
  {
-  "id": "blobs_7_high",
+  "id": "blobs_openes_123",
   "task": "blobs",
-  "seed": 7,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "openes",
+  "seed": 123
  },
  {
-  "id": "blobs_123_low",
+  "id": "blobs_cma_42",
   "task": "blobs",
-  "seed": 123,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "cma",
+  "seed": 42
  },
  {
-  "id": "blobs_123_reference",
+  "id": "blobs_cma_7",
   "task": "blobs",
-  "seed": 123,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "cma",
+  "seed": 7
  },
  {
-  "id": "blobs_123_high",
+  "id": "blobs_cma_123",
   "task": "blobs",
-  "seed": 123,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "cma",
+  "seed": 123
  },
  {
-  "id": "circles_42_low",
-  "task": "circles",
-  "seed": 42,
-  "level": "low",
-  "sigma": 0.003
+  "id": "blobs_sepcma_42",
+  "task": "blobs",
+  "algo": "sepcma",
+  "seed": 42
  },
  {
-  "id": "circles_42_reference",
-  "task": "circles",
-  "seed": 42,
-  "level": "reference",
-  "sigma": 0.1
+  "id": "blobs_sepcma_7",
+  "task": "blobs",
+  "algo": "sepcma",
+  "seed": 7
  },
  {
-  "id": "circles_42_high",
-  "task": "circles",
-  "seed": 42,
-  "level": "high",
-  "sigma": 1.0
+  "id": "blobs_sepcma_123",
+  "task": "blobs",
+  "algo": "sepcma",
+  "seed": 123
  },
  {
-  "id": "circles_7_low",
+  "id": "circles_ga_42",
   "task": "circles",
-  "seed": 7,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "ga",
+  "seed": 42
  },
  {
-  "id": "circles_7_reference",
+  "id": "circles_ga_7",
   "task": "circles",
-  "seed": 7,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "ga",
+  "seed": 7
  },
  {
-  "id": "circles_7_high",
+  "id": "circles_ga_123",
   "task": "circles",
-  "seed": 7,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "ga",
+  "seed": 123
  },
  {
-  "id": "circles_123_low",
+  "id": "circles_openes_42",
   "task": "circles",
-  "seed": 123,
-  "level": "low",
-  "sigma": 0.003
+  "algo": "openes",
+  "seed": 42
  },
  {
-  "id": "circles_123_reference",
+  "id": "circles_openes_7",
   "task": "circles",
-  "seed": 123,
-  "level": "reference",
-  "sigma": 0.1
+  "algo": "openes",
+  "seed": 7
  },
  {
-  "id": "circles_123_high",
+  "id": "circles_openes_123",
   "task": "circles",
-  "seed": 123,
-  "level": "high",
-  "sigma": 1.0
+  "algo": "openes",
+  "seed": 123
+ },
+ {
+  "id": "circles_cma_42",
+  "task": "circles",
+  "algo": "cma",
+  "seed": 42
+ },
+ {
+  "id": "circles_cma_7",
+  "task": "circles",
+  "algo": "cma",
+  "seed": 7
+ },
+ {
+  "id": "circles_cma_123",
+  "task": "circles",
+  "algo": "cma",
+  "seed": 123
+ },
+ {
+  "id": "circles_sepcma_42",
+  "task": "circles",
+  "algo": "sepcma",
+  "seed": 42
+ },
+ {
+  "id": "circles_sepcma_7",
+  "task": "circles",
+  "algo": "sepcma",
+  "seed": 7
+ },
+ {
+  "id": "circles_sepcma_123",
+  "task": "circles",
+  "algo": "sepcma",
+  "seed": 123
  }
 ]

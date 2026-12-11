@@ -1,60 +1,19 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campos de redistribuição da população</title>
-<script>
-// served at /weight-map (no trailing slash): make relative URLs resolve inside that folder
-if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
-</script>
-<link rel="stylesheet" href="style.css?v=3">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Campos de redistribuição da população</title>
+  <meta name="description" content="Visualizador interativo dos campos de redistribuição da população em neuroevolução (UFRGS/PPGC)." />
+  <script>
+    // served at /population-field (no trailing slash): make relative URLs resolve inside that folder
+    if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
+    try { if (localStorage.theme === 'dark' || (!localStorage.theme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark'); } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="./assets/index-BLpGFeP5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BJGThF_j.css">
 </head>
 <body>
-<header>
-  <div>
-    <h1 id="title"></h1>
-    <p id="intro"></p>
-  </div>
-  <button id="lang" title="Português / English">EN</button>
-</header>
-
-<section class="controls">
-  <label><span id="l-task"></span>
-    <select id="task"><option value="moons">Make Moons</option><option value="blobs">Blobs</option><option value="circles">Circles</option></select></label>
-  <label><span id="l-seed"></span>
-    <select id="seed"><option>42</option><option>7</option><option>123</option></select></label>
-  <label><span id="l-level"></span>
-    <select id="level"><option value="low"></option><option value="reference"></option><option value="high"></option></select></label>
-  <label><span id="l-color"></span>
-    <select id="color"><option value="gen"></option><option value="fit"></option></select></label>
-  <label><span id="l-shade"></span>
-    <select id="shade"><option value="occ"></option><option value="disp"></option></select></label>
-  <label><span id="l-win"></span>
-    <select id="win"><option value="all"></option><option value="early"></option><option value="middle"></option><option value="late"></option></select></label>
-  <label><span id="l-mk"></span>
-    <select id="mk"><option value="hex"></option><option value="orig"></option></select></label>
-  <label class="chk"><input type="checkbox" id="flow" checked><span id="l-flow"></span></label>
-</section>
-
-<section class="slider">
-  <button id="play">▶</button>
-  <input id="gen" type="range" min="0" max="79" value="79">
-  <output id="genout"></output>
-</section>
-
-<main>
-  <figure><canvas id="map" width="720" height="720"></canvas><figcaption id="cap-map"></figcaption></figure>
-  <figure><canvas id="field" width="720" height="720"></canvas><figcaption id="cap-field"></figcaption></figure>
-  <figure class="narrow"><canvas id="curve" width="720" height="260"></canvas><figcaption id="cap-curve"></figcaption>
-    <dl id="summary"></dl></figure>
-</main>
-
-<section class="notes">
-  <h2 id="h-read"></h2>
-  <ul id="read"></ul>
-  <p id="foot"></p>
-</section>
-<script src="app.js?v=3"></script>
+  <div id="app"></div>
 </body>
 </html>
