@@ -23,3 +23,5 @@ dt { color:var(--muted); } dd { margin:0; font-weight:600; text-align:right; }
 .slider input[type=range] { -webkit-appearance:none; appearance:none; height:6px; background:#dfe5ea; border-radius:3px; outline:none; border:0; }
 .slider input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--teal); border:2px solid #fff; box-shadow:0 0 0 1px var(--ink); cursor:pointer; }
 .slider input[type=range]::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--teal); border:2px solid #fff; cursor:pointer; }
+.controls label.chk { flex-direction:row; align-items:center; gap:6px; font-size:.9rem; color:var(--ink); padding-bottom:6px; }
+.controls label.chk input { accent-color:var(--teal); width:16px; height:16px; }

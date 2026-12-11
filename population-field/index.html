@@ -8,7 +8,7 @@
 // served at /weight-map (no trailing slash): make relative URLs resolve inside that folder
 if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
 </script>
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -30,6 +30,11 @@ if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + loca
     <select id="color"><option value="gen"></option><option value="fit"></option></select></label>
   <label><span id="l-shade"></span>
     <select id="shade"><option value="occ"></option><option value="disp"></option></select></label>
+  <label><span id="l-win"></span>
+    <select id="win"><option value="all"></option><option value="early"></option><option value="middle"></option><option value="late"></option></select></label>
+  <label><span id="l-mk"></span>
+    <select id="mk"><option value="hex"></option><option value="orig"></option></select></label>
+  <label class="chk"><input type="checkbox" id="flow" checked><span id="l-flow"></span></label>
 </section>
 
 <section class="slider">
@@ -50,6 +55,6 @@ if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + loca
   <ul id="read"></ul>
   <p id="foot"></p>
 </section>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
