@@ -1,0 +1,191 @@
+[
+ {
+  "id": "moons_42_low",
+  "task": "moons",
+  "seed": 42,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "moons_42_reference",
+  "task": "moons",
+  "seed": 42,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "moons_42_high",
+  "task": "moons",
+  "seed": 42,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "moons_7_low",
+  "task": "moons",
+  "seed": 7,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "moons_7_reference",
+  "task": "moons",
+  "seed": 7,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "moons_7_high",
+  "task": "moons",
+  "seed": 7,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "moons_123_low",
+  "task": "moons",
+  "seed": 123,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "moons_123_reference",
+  "task": "moons",
+  "seed": 123,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "moons_123_high",
+  "task": "moons",
+  "seed": 123,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "blobs_42_low",
+  "task": "blobs",
+  "seed": 42,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "blobs_42_reference",
+  "task": "blobs",
+  "seed": 42,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "blobs_42_high",
+  "task": "blobs",
+  "seed": 42,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "blobs_7_low",
+  "task": "blobs",
+  "seed": 7,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "blobs_7_reference",
+  "task": "blobs",
+  "seed": 7,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "blobs_7_high",
+  "task": "blobs",
+  "seed": 7,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "blobs_123_low",
+  "task": "blobs",
+  "seed": 123,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "blobs_123_reference",
+  "task": "blobs",
+  "seed": 123,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "blobs_123_high",
+  "task": "blobs",
+  "seed": 123,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "circles_42_low",
+  "task": "circles",
+  "seed": 42,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "circles_42_reference",
+  "task": "circles",
+  "seed": 42,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "circles_42_high",
+  "task": "circles",
+  "seed": 42,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "circles_7_low",
+  "task": "circles",
+  "seed": 7,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "circles_7_reference",
+  "task": "circles",
+  "seed": 7,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "circles_7_high",
+  "task": "circles",
+  "seed": 7,
+  "level": "high",
+  "sigma": 1.0
+ },
+ {
+  "id": "circles_123_low",
+  "task": "circles",
+  "seed": 123,
+  "level": "low",
+  "sigma": 0.003
+ },
+ {
+  "id": "circles_123_reference",
+  "task": "circles",
+  "seed": 123,
+  "level": "reference",
+  "sigma": 0.1
+ },
+ {
+  "id": "circles_123_high",
+  "task": "circles",
+  "seed": 123,
+  "level": "high",
+  "sigma": 1.0
+ }
+]

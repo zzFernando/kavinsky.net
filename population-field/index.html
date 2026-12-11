@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campos de redistribuição da população</title>
+<script>
+// served at /weight-map (no trailing slash): make relative URLs resolve inside that folder
+if (!/\/$|\.html$/.test(location.pathname)) document.write('<base href="' + location.pathname + '/">');
+</script>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+  </div>
+  <button id="lang" title="Português / English">EN</button>
+</header>
+
+<section class="controls">
+  <label><span id="l-task"></span>
+    <select id="task"><option value="moons">Make Moons</option><option value="blobs">Blobs</option><option value="circles">Circles</option></select></label>
+  <label><span id="l-seed"></span>
+    <select id="seed"><option>42</option><option>7</option><option>123</option></select></label>
+  <label><span id="l-level"></span>
+    <select id="level"><option value="low"></option><option value="reference"></option><option value="high"></option></select></label>
+  <label><span id="l-color"></span>
+    <select id="color"><option value="gen"></option><option value="fit"></option></select></label>
+  <label><span id="l-shade"></span>
+    <select id="shade"><option value="occ"></option><option value="disp"></option></select></label>
+</section>
+
+<section class="slider">
+  <button id="play">▶</button>
+  <input id="gen" type="range" min="0" max="79" value="79">
+  <output id="genout"></output>
+</section>
+
+<main>
+  <figure><canvas id="map" width="720" height="720"></canvas><figcaption id="cap-map"></figcaption></figure>
+  <figure><canvas id="field" width="720" height="720"></canvas><figcaption id="cap-field"></figcaption></figure>
+  <figure class="narrow"><canvas id="curve" width="720" height="260"></canvas><figcaption id="cap-curve"></figcaption>
+    <dl id="summary"></dl></figure>
+</main>
+
+<section class="notes">
+  <h2 id="h-read"></h2>
+  <ul id="read"></ul>
+  <p id="foot"></p>
+</section>
+<script src="app.js?v=1"></script>
+</body>
+</html>
