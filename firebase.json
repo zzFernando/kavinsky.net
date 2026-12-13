@@ -1,16 +1,9 @@
 {
   "hosting": {
-    "public": ".",
+    "public": "dist",
     "ignore": [
       "firebase.json",
-      ".gitignore",
-      "README.md",
-      "editorial-*.png",
-      "qa-*.png",
-      ".chrome-*",
-      ".qa-*",
-      ".git",
-      ".git/**"
+      "**/node_modules/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
