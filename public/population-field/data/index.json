@@ -250,5 +250,131 @@
   "task": "circles",
   "algo": "sepcma",
   "seed": 123
+ },
+ {
+  "id": "mnist_ga_42",
+  "task": "mnist",
+  "algo": "ga",
+  "seed": 42
+ },
+ {
+  "id": "mnist_ga_7",
+  "task": "mnist",
+  "algo": "ga",
+  "seed": 7
+ },
+ {
+  "id": "mnist_ga_123",
+  "task": "mnist",
+  "algo": "ga",
+  "seed": 123
+ },
+ {
+  "id": "mnist_openes_42",
+  "task": "mnist",
+  "algo": "openes",
+  "seed": 42
+ },
+ {
+  "id": "mnist_openes_7",
+  "task": "mnist",
+  "algo": "openes",
+  "seed": 7
+ },
+ {
+  "id": "mnist_openes_123",
+  "task": "mnist",
+  "algo": "openes",
+  "seed": 123
+ },
+ {
+  "id": "mnist_sepcma_42",
+  "task": "mnist",
+  "algo": "sepcma",
+  "seed": 42
+ },
+ {
+  "id": "mnist_sepcma_7",
+  "task": "mnist",
+  "algo": "sepcma",
+  "seed": 7
+ },
+ {
+  "id": "mnist_sepcma_123",
+  "task": "mnist",
+  "algo": "sepcma",
+  "seed": 123
+ },
+ {
+  "id": "mnist-h4_ga_42",
+  "task": "mnist-h4",
+  "algo": "ga",
+  "seed": 42
+ },
+ {
+  "id": "mnist-h4_ga_7",
+  "task": "mnist-h4",
+  "algo": "ga",
+  "seed": 7
+ },
+ {
+  "id": "mnist-h4_ga_123",
+  "task": "mnist-h4",
+  "algo": "ga",
+  "seed": 123
+ },
+ {
+  "id": "mnist-h4_openes_42",
+  "task": "mnist-h4",
+  "algo": "openes",
+  "seed": 42
+ },
+ {
+  "id": "mnist-h4_openes_7",
+  "task": "mnist-h4",
+  "algo": "openes",
+  "seed": 7
+ },
+ {
+  "id": "mnist-h4_openes_123",
+  "task": "mnist-h4",
+  "algo": "openes",
+  "seed": 123
+ },
+ {
+  "id": "mnist-h4_cma_42",
+  "task": "mnist-h4",
+  "algo": "cma",
+  "seed": 42
+ },
+ {
+  "id": "mnist-h4_cma_7",
+  "task": "mnist-h4",
+  "algo": "cma",
+  "seed": 7
+ },
+ {
+  "id": "mnist-h4_cma_123",
+  "task": "mnist-h4",
+  "algo": "cma",
+  "seed": 123
+ },
+ {
+  "id": "mnist-h4_sepcma_42",
+  "task": "mnist-h4",
+  "algo": "sepcma",
+  "seed": 42
+ },
+ {
+  "id": "mnist-h4_sepcma_7",
+  "task": "mnist-h4",
+  "algo": "sepcma",
+  "seed": 7
+ },
+ {
+  "id": "mnist-h4_sepcma_123",
+  "task": "mnist-h4",
+  "algo": "sepcma",
+  "seed": 123
  }
 ]

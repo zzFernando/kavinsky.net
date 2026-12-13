@@ -21,3 +21,4 @@ _site/
 .env.local
 node_modules/
 dist/
+.vite/
