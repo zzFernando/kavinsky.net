@@ -33,7 +33,8 @@ const work = (r.work || []).map((w) => `
 
 const education = (r.education || []).map((e) => {
   const open = /in progress/i.test(e.studyType || '');
-  const extra = e.custom?.dissertationTitle ? `Dissertation: ${e.custom.dissertationTitle}` : e.custom?.capstoneTitle ? `Capstone: ${e.custom.capstoneTitle}` : '';
+  const title = e.custom?.dissertationTitle || e.custom?.capstoneTitle || '';
+  const extra = title && !(e.summary || '').includes(title) ? `${e.custom?.dissertationTitle ? 'Dissertation' : 'Capstone'}: ${title}` : '';
   return `
   <article>
     <header><h3>${esc(e.studyType)}, ${esc(e.area)}</h3><span class="when">${range(e.startDate, e.endDate, open)}</span></header>
@@ -53,10 +54,13 @@ const entry = (title, parts, summary) => `<li><b>${esc(title)}</b>${parts.filter
 const certs = (r.certificates || []).map((c) => entry(c.name, [c.issuer, fmt(c.date)], c.summary)).join('');
 const awards = (r.awards || []).map((a) => entry(a.title, [a.awarder, fmt(a.date)], a.summary)).join('');
 const skills = (r.skills || []).map((s) => `<div class="skill"><h3>${esc(s.name)}</h3><p>${(s.keywords || []).map(esc).join(', ')}</p></div>`).join('');
+const pubs = (r.publications || []).map((x) => `<li><b>${link(x.url, x.name)}</b>${[x.publisher, fmt(x.releaseDate)].filter(Boolean).map((y) => `, ${esc(y)}`).join('')}${x.summary ? `<br><small>${esc(x.summary)}</small>` : ''}</li>`).join('');
 const langs = (r.languages || []).map((l) => `<li><b>${esc(l.language)}</b>, ${esc(l.fluency)}</li>`).join('');
 
-const profiles = (r.basics.profiles || []).map((p) => link(p.url, p.network)).join(' · ');
-const loc = r.basics.location ? [r.basics.location.city, r.basics.location.region, r.basics.location.countryCode].filter(Boolean).join(', ') : '';
+const SHOWN = ['LinkedIn', 'GitHub', 'ORCID', 'Lattes', 'Medium'];
+const profiles = (r.basics.profiles || []).filter((p) => SHOWN.includes(p.network)).map((p) => link(p.url, p.network)).join(' · ');
+const COUNTRIES = { BR: 'Brazil' };
+const loc = r.basics.location ? [r.basics.location.city, r.basics.location.region, COUNTRIES[r.basics.location.countryCode] || r.basics.location.countryCode].filter(Boolean).join(', ') : '';
 const name = r.basics.name;
 const desc = `Curriculum vitae of ${name}: ${r.basics.label}.`;
 
@@ -131,6 +135,7 @@ ${section('Education', education)}
 ${section('Projects', projects)}
 ${section('Certifications', certs ? `<ul class="plain">${certs}</ul>` : '')}
 ${section('Awards', awards ? `<ul class="plain">${awards}</ul>` : '')}
+${section('Talks and workshops', pubs ? `<ul class="plain">${pubs}</ul>` : '')}
 ${section('Skills', skills)}
 ${section('Languages', langs ? `<ul class="plain">${langs}</ul>` : '')}
 <p style="margin-top:40px"><small>Generated from resume.json${r.meta?.lastModified ? `, last modified ${esc(r.meta.lastModified)}` : ''}.</small></p>
