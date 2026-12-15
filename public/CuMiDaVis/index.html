@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CuMiDaVis | Cancer Microarray Data Visualization</title>
+  <meta name="description" content="Interactive exploration of the CuMiDa curated cancer microarray datasets.">
+  <link rel="icon" href="/assets/images/favicon.svg">
+  <script type="module" crossorigin src="/CuMiDaVis/assets/index-J1A5JJhZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/CuMiDaVis/assets/index-D8mboJaL.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>CuMiDaVis</h1>
+      <p class="sub">Cancer microarray visualization on the CuMiDa datasets.</p>
+
+      <h2>Dataset</h2>
+      <label>Cancer type <select id="cancer"></select></label>
+      <label>Dataset <select id="dataset"></select></label>
+      <ul id="summary"></ul>
+
+      <h2>Genes</h2>
+      <label>Gene set
+        <select id="geneMode">
+          <option value="top10">Top 10 most impactful</option>
+          <option value="all">All precomputed (top 200)</option>
+          <option value="custom">Custom selection</option>
+        </select>
+      </label>
+      <label id="customWrap" hidden>Genes (Ctrl/Cmd for multiple)
+        <select id="custom" multiple size="8"></select>
+      </label>
+
+      <h2>Plot settings</h2>
+      <label>Heatmap genes <input id="heatmapLimit" type="range" min="2" max="50" value="30"><output></output></label>
+      <label>Scatterplot matrix genes <input id="matrixLimit" type="range" min="2" max="5" value="3"><output></output></label>
+      <label>Violin gene <select id="violinGene"></select></label>
+      <label>Bar / line gene <select id="barGene"></select></label>
+      <label>Regression X <select id="regX"></select></label>
+      <label>Regression Y <select id="regY"></select></label>
+      <p class="note" id="paramNote"></p>
+    </aside>
+    <main>
+      <h2 id="title">Loading...</h2>
+      <div id="error" hidden></div>
+      <div id="charts"></div>
+    </main>
+  </div>
+</body>
+</html>
