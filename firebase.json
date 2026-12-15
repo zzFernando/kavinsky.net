@@ -39,6 +39,13 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/GeneCancerPredictor{,/**}",
+        "destination": "/CuMiDaVis/#ct=Liver&ds=Liver_GSE14520_U133A&tab=models",
+        "type": 301
+      }
     ]
   }
 }
