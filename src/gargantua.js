@@ -49,7 +49,7 @@ function embed(){
   if(open||document.querySelector('.lz'))return;open=true;
   const prev=document.activeElement;
   const o=document.createElement('div');o.className='lz';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Gargantua, ray-traced black hole simulation');
-  o.innerHTML='<iframe class="lzf" title="Black hole simulation" src="/black-hole?embed&preset=gargantua" allow="fullscreen"></iframe><button class="lzx lzc" aria-label="Close">Esc</button>';
+  o.innerHTML='<iframe class="lzf" title="Black hole simulation" src="/black-hole?embed&preset=gargantua&v=2" allow="fullscreen"></iframe><button class="lzx lzc" aria-label="Close">Esc</button>';
   document.body.appendChild(o);
   const btn=o.querySelector('.lzx'),fr=o.querySelector('iframe');
   const close=()=>{removeEventListener('keydown',key);o.remove();open=false;prev&&prev.focus&&prev.focus()};
