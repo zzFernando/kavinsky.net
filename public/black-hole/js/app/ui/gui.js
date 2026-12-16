@@ -136,7 +136,7 @@ function setupGUI() {
         }
 
         // Auto-open on desktop
-        if (!(window.matchMedia && window.matchMedia('(max-width: 960px)').matches)) {
+        if (!(window.matchMedia && window.matchMedia('(max-width: 960px)').matches) && !/[?&]embed\b/.test(location.search)) {
             setPanelOpen(true);
         }
     })();
@@ -1785,9 +1785,8 @@ function setupGUI() {
             setOrbitMenuOpen(true);
         });
 
-    // kavinsky.net embedding: ?embed closes the panel, ?preset=gargantua starts on the film-inspired preset.
-    if (/[?&]embed\b/.test(location.search)) { gui.close(); }
-    if (/[?&]preset=gargantua\b/.test(location.search) && applyBlackHolePreset) {
+    // kavinsky.net embedding: ?preset=gargantua starts on the film-inspired preset; ?embed keeps the Controls panel collapsed.
+        if (/[?&]preset=gargantua\b/.test(location.search) && applyBlackHolePreset) {
         presetObj.preset = 'Gargantua (Interstellar visuals)';
         applyBlackHolePreset(presetObj.preset);
         if (blackHolePresetController && blackHolePresetController.updateDisplay) blackHolePresetController.updateDisplay();
