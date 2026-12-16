@@ -19,19 +19,22 @@ let W,H,D=Math.min(devicePixelRatio||1,2),P=[],m={x:-1e3,y:-1e3};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function size(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);x.fillStyle='#07090d';x.fillRect(0,0,W,H)}
 addEventListener('resize',size);size();
-const N=W<500?130:220,A=[[.3,.22],[.75,.4],[.45,.6]];
-for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,h:200+Math.random()*60});
+const N=W<500?190:360,A=[[.3,.22],[.75,.4],[.45,.6]];
+for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,h:Math.random()<.07?48:205+Math.random()*50});
 function step(t){
- x.fillStyle='rgba(7,9,13,.09)';x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(7,9,13,.12)';x.fillRect(0,0,W,H);const sp=1.7+1.8*Math.exp(-t/1500);
  for(const q of P){
-  const a=(Math.sin(q.x*.006+t*.0004)+Math.cos(q.y*.007-t*.0003))*Math.PI;let fx=Math.cos(a)*.35,fy=Math.sin(a)*.35;
-  for(const [ax,ay] of A){const dx=ax*W-q.x,dy=ay*H-q.y,d=Math.hypot(dx,dy)+40,k=.35*Math.min(1,480/d);fx+=dx/d*k;fy+=dy/d*k}
-  const mx=q.x-m.x,my=q.y-m.y,md=Math.hypot(mx,my);if(md<110){fx+=mx/md*1.2;fy+=my/md*1.2}
-  q.vx=(q.vx+fx)*.9;q.vy=(q.vy+fy)*.9;const ox=q.x,oy=q.y;q.x+=q.vx;q.y+=q.vy;
-  if(q.x<0||q.x>W||q.y<0||q.y>H){q.x=Math.random()*W;q.y=Math.random()*H;continue}
-  x.strokeStyle='hsla('+q.h+',70%,70%,.5)';x.lineWidth=1;x.beginPath();x.moveTo(ox,oy);x.lineTo(q.x,q.y);x.stroke();
+  const a=(Math.sin(q.x*.006+t*.0009)+Math.cos(q.y*.007-t*.0007))*Math.PI;let fx=Math.cos(a)*.35,fy=Math.sin(a)*.35;
+  A.forEach(([bx,by],i)=>{const ax=(bx+.09*Math.sin(t*.0008+i*2.1))*W,ay=(by+.07*Math.cos(t*.0007+i*1.7))*H,dx=ax-q.x,dy=ay-q.y,d=Math.hypot(dx,dy)+40,k=.38*Math.min(1,480/d);fx+=dx/d*k-dy/d*k*.55;fy+=dy/d*k+dx/d*k*.55});
+  const mx=q.x-m.x,my=q.y-m.y,md=Math.hypot(mx,my);if(md<130){fx+=mx/md*1.4+my/md*.9;fy+=my/md*1.4-mx/md*.9}
+  q.vx=(q.vx+fx*sp)*.92;q.vy=(q.vy+fy*sp)*.92;const ox=q.x,oy=q.y;q.x+=q.vx;q.y+=q.vy;
+  if(q.x<0||q.x>W||q.y<0||q.y>H||Math.random()<.004){q.x=Math.random()*W;q.y=Math.random()*H;continue}
+  const y=q.h<100;x.strokeStyle=y?'hsla(48,95%,74%,.95)':'hsla('+q.h+',80%,74%,.8)';x.lineWidth=y?1.6:1.2;x.beginPath();x.moveTo(ox,oy);x.lineTo(q.x,q.y);x.stroke();x.fillStyle=y?'#fff4c2':'#cfe0ff';x.fillRect(q.x-.9,q.y-.9,1.8,1.8);
  }
  gl.nodeValue='gen '+String(Math.floor(t/120)%10000).padStart(4,'0');
 }
 addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});addEventListener('pointerleave',()=>{m.x=m.y=-1e3});
 if(reduce){for(let i=0;i<260;i++)step(i*16)}else{(function l(t){step(t);requestAnimationFrame(l)})(0)}
+{let buf='',taps=[];const go=()=>import('./lorenz.js').then(m=>m.show());
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]'))return;if(e.key.length===1){buf=(buf+e.key.toLowerCase()).slice(-6);if(buf==='lorenz'){buf='';go()}}});
+document.querySelector('.lzb:not(.gzb)').addEventListener('click',go);document.querySelector('.gzb').addEventListener('click',()=>import('./gargantua.js').then(m=>m.show()));const av=document.querySelector('.me img');av&&av.addEventListener('click',()=>{const t=Date.now();taps=taps.filter(x=>t-x<2000);taps.push(t);if(taps.length>=5){taps=[];go()}})}
