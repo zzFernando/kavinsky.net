@@ -2,10 +2,12 @@ import './style.css';
 
 // tabs
 const b=[...document.querySelectorAll('.seg button')],p=[...document.querySelectorAll('.pane')],ind=document.querySelector('.seg i');
-function go(n){b.forEach((e,k)=>{e.setAttribute('aria-selected',k===n);e.tabIndex=k===n?0:-1});p.forEach((e,k)=>e.classList.toggle('on',k===n));ind.style.transform='translateX('+n*100+'%)';history.replaceState(null,'','#'+names[n]);setTimeout(more,60)}
+function go(n){b.forEach((e,k)=>{e.setAttribute('aria-selected',k===n);e.tabIndex=k===n?0:-1});p.forEach((e,k)=>e.classList.toggle('on',k===n));ind.style.transform='translateX('+n*100+'%)';history.replaceState(null,'','#'+names[n]);fit();setTimeout(more,60)}
+const pn=document.querySelector('.panes');
+function fit(){const e=p.find(x=>x.classList.contains('on'));if(!e)return;pn.style.height='0px';const h=e.scrollHeight;pn.style.height=h+'px'}
 function more(){const e=p.find(x=>x.classList.contains('on'));if(e)e.classList.toggle('more',e.scrollHeight-e.scrollTop-e.clientHeight>6)}
-p.forEach(e=>e.addEventListener('scroll',more,{passive:true}));addEventListener('resize',more);setTimeout(more,60);
-const names=['about','research','projects','path'];
+p.forEach(e=>e.addEventListener('scroll',more,{passive:true}));addEventListener('resize',()=>{fit();more()});fit();setTimeout(()=>{fit();more()},60);addEventListener('load',()=>{fit();more()});
+const names=['about','research','projects'];
 const h0=names.indexOf(location.hash.slice(1));if(h0>0)go(h0);
 b.forEach((e,k)=>{e.onclick=()=>go(k);e.onkeydown=ev=>{const d={ArrowRight:1,ArrowLeft:-1}[ev.key];if(d){const n=(k+d+b.length)%b.length;go(n);b[n].focus()}}});
 const sh=document.querySelector('.sheet');let sx=0;
