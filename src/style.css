@@ -81,11 +81,19 @@ h1{font-size:clamp(44px,14.5vw,64px);line-height:.92;letter-spacing:-.05em;font-
 @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(/assets/fonts/sm400.woff2) format("woff2")}
 h1,.me b,.seg button,.cvbtn,.big{font-family:"Space Grotesk",ui-sans-serif,-apple-system,"SF Pro Text",Inter,system-ui,sans-serif}
 .top{font-family:"Space Mono",ui-monospace,Menlo,monospace}
-.focus{display:flex;align-items:center;gap:10px;margin-top:2px;padding:9px 12px;border:1px solid rgba(255,255,255,.09);border-radius:11px;background:rgba(255,255,255,.035);color:#c3c9d4;font-size:12.5px;line-height:1.35;text-decoration:none;transition:background .15s ease-out,border-color .15s ease-out}
-.focus:hover,.focus:focus-visible{background:rgba(122,167,255,.08);border-color:rgba(122,167,255,.3)}
-.focus svg{flex:none;width:16px;height:16px;color:#8a919c}
-.focus span{flex:1;min-width:0}
-.focus em{flex:none;font-style:normal;font-weight:500;color:#9db8ff}
-@media (max-width:520px){.acts{flex-direction:row}.acts .cvbtn{flex:1 1 100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.focus{transition:none}}
 @media (min-width:700px) and (min-height:640px){.ui{max-width:560px;padding-top:max(20px,13vh)}.me img{width:58px;height:58px}}
+.eyebrow{font:400 10.5px/1.2 "Space Mono",ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:#7f8996;margin-bottom:-4px}
+.rows h3{font-family:"Space Mono",ui-monospace,Menlo,monospace;font-weight:400}
+.pcard h3::after{content:"\2197";margin-left:6px;font-weight:400;color:#7f8996;transition:color .15s ease-out,transform .15s ease-out;display:inline-block}
+.pcard:hover h3::after,.pcard:focus-visible h3::after{color:#9db8ff;transform:translate(1px,-1px)}
+.lzl{position:absolute;bottom:50%;transform:translateY(50%);right:calc(100% + 2px);white-space:nowrap;font:400 10.5px "Space Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#c3c9d4;opacity:0;pointer-events:none;transition:opacity .15s ease-out}
+.gzb .lzl{right:auto;left:calc(100% + 2px)}
+.lzb:hover .lzl,.lzb:focus-visible .lzl{opacity:1}
+@media (hover:none){.lzl{display:none}}
+@media (prefers-reduced-motion:reduce){.pcard h3::after,.lzl{transition:none}}
+.rows h3{flex-basis:118px;letter-spacing:.06em}.eyebrow{text-transform:none;letter-spacing:.08em}
+@media (max-width:520px){.cards .pcard h3::after{display:none}}
+.ico a:has(path[fill="currentColor"]) svg{width:16px;height:16px;opacity:.72}
+.ico a:hover svg{opacity:1}
+.cvbtn{background:rgba(255,255,255,.05);border-color:rgba(122,167,255,.28);color:#e3e8f0}.cvbtn:hover{background:rgba(122,167,255,.1)}
+@media (max-width:699px){.ui{padding-top:max(20px,env(safe-area-inset-top),8vh)}}
