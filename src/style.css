@@ -34,7 +34,7 @@ h1{font-size:clamp(44px,14.5vw,64px);line-height:.92;letter-spacing:-.05em;font-
 .seg button:focus-visible,.ui a:focus-visible{outline:2px solid #7aa7ff;outline-offset:2px;border-radius:8px}
 .legal{font:11px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#7f8996;margin-bottom:10px}
 .me{display:flex;gap:12px;align-items:center}
-.me img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.me img{width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .me b{display:block;font-size:14px;font-weight:600}.me span{font-size:12.5px;color:#8a919c}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
 .cols h3{font:500 10px ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#6d7785;margin-bottom:3px}
@@ -51,7 +51,7 @@ h1{font-size:clamp(44px,14.5vw,64px);line-height:.92;letter-spacing:-.05em;font-
 
 
 .cvbtn{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;margin-top:6px;height:34px;padding:0 13px;font-weight:500;letter-spacing:.02em;border:1px solid rgba(122,167,255,.35);border-radius:11px;background:rgba(122,167,255,.1);color:#d6e4ff;text-decoration:none;font-size:13.5px}.cvbtn svg{width:18px;height:18px;color:#7aa7ff;flex:none}.cvbtn:hover{background:rgba(122,167,255,.18)}.cvbtn:active{opacity:.7}.cvbtn:focus-visible{outline:2px solid #7aa7ff;outline-offset:2px}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-top:6px}.acts .cvbtn{margin-top:0}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 8px;margin-top:6px}.acts .cvbtn{margin-top:0}
 .ico{display:flex;gap:3px}.ico a{display:grid;place-items:center;width:32px;height:34px;border-radius:11px;color:#aeb7c4;background:rgba(255,255,255,.05);transition:color .2s,background .2s}
 .ico a:hover{color:#fff;background:rgba(255,255,255,.12)}.ico a:active{opacity:.6}.ico a:focus-visible{outline:2px solid #7aa7ff;outline-offset:2px}.ico svg{width:18px;height:18px}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;padding-bottom:4px}
