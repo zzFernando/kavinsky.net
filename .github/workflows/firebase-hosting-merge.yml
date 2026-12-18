@@ -6,6 +6,13 @@ on:
   push:
     branches:
       - main
+  # Also started by sync-population-field.yml, whose commits (GITHUB_TOKEN) trigger no push event.
+  workflow_dispatch:
+# One production deploy at a time; a newer pending run replaces an older pending one, so the
+# latest main always ends up live.
+concurrency:
+  group: firebase-live
+  cancel-in-progress: false
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
