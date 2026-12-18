@@ -1,0 +1,62 @@
+# Promotes a release of zzFernando/neuroevo-vis to public/population-field through a pull
+# request. The live version is the content of public/population-field/VERSION; merging the
+# pull request deploys it with the Firebase workflow. See docs/deploy.md in neuroevo-vis.
+name: Sync population-field
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag of zzFernando/neuroevo-vis (empty: latest)"
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: sync-population-field
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC: zzFernando/neuroevo-vis
+      DEST: public/population-field
+      REQUESTED: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        name: Compare the live and the requested version
+        run: |
+          want="${REQUESTED:-$(gh release view --repo "$SRC" --json tagName --jq .tagName)}"
+          case "$want" in v[0-9]*) ;; *) echo "::error::not a viewer release: $want"; exit 1 ;; esac
+          have="$(cat "$DEST/VERSION" 2>/dev/null || echo none)"
+          echo "live $have, requested $want"
+          echo "want=$want" >> "$GITHUB_OUTPUT"
+          echo "changed=$([ "$want" != "$have" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Replace the folder with the verified release
+        if: steps.v.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.v.outputs.want }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/pf"
+          gh release download "$TAG" --repo "$SRC" --pattern "population-field-$TAG.tar.gz*" --dir "$RUNNER_TEMP/pf"
+          (cd "$RUNNER_TEMP/pf" && sha256sum --check "population-field-$TAG.tar.gz.sha256")
+          rm -rf "$DEST" && mkdir -p "$DEST"
+          tar -xzf "$RUNNER_TEMP/pf/population-field-$TAG.tar.gz" -C "$DEST"
+          test -f "$DEST/index.html" && test -f "$DEST/data/moons_ga_42.json"
+          test "$(cat "$DEST/VERSION")" = "$TAG"
+      - name: Open the pull request
+        if: steps.v.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: sync/population-field
+          delete-branch: true
+          add-paths: public/population-field
+          commit-message: "population-field: ${{ steps.v.outputs.want }}"
+          title: "population-field: ${{ steps.v.outputs.want }}"
+          body: |
+            Replaces `public/population-field` with release [${{ steps.v.outputs.want }}](https://github.com/zzFernando/neuroevo-vis/releases/tag/${{ steps.v.outputs.want }}) of neuroevo-vis (checksum verified). Merging deploys it.
