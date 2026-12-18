@@ -1,6 +1,10 @@
-# Promotes a release of zzFernando/neuroevo-vis to public/population-field through a pull
-# request. The live version is the content of public/population-field/VERSION; merging the
-# pull request deploys it with the Firebase workflow. See docs/deploy.md in neuroevo-vis.
+# Deploys releases of zzFernando/neuroevo-vis to /population-field.
+#
+# neuroevo-vis dispatches this workflow right after each release (input version); the
+# daily schedule is a fallback. The live version is public/population-field/VERSION: the
+# workflow replaces the folder with the verified release, commits it to main and starts
+# the production deploy. A commit pushed with GITHUB_TOKEN starts no workflow, hence the
+# explicit dispatch of firebase-hosting-merge.yml. See docs/deploy.md in neuroevo-vis.
 name: Sync population-field
 
 on:
@@ -14,9 +18,11 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
-concurrency: sync-population-field
+concurrency:
+  group: sync-population-field
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -27,7 +33,7 @@ jobs:
       DEST: public/population-field
       REQUESTED: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
       - id: v
         name: Compare the live and the requested version
         run: |
@@ -49,14 +55,16 @@ jobs:
           tar -xzf "$RUNNER_TEMP/pf/population-field-$TAG.tar.gz" -C "$DEST"
           test -f "$DEST/index.html" && test -f "$DEST/data/moons_ga_42.json"
           test "$(cat "$DEST/VERSION")" = "$TAG"
-      - name: Open the pull request
+      - name: Commit to main
         if: steps.v.outputs.changed == 'true'
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: sync/population-field
-          delete-branch: true
-          add-paths: public/population-field
-          commit-message: "population-field: ${{ steps.v.outputs.want }}"
-          title: "population-field: ${{ steps.v.outputs.want }}"
-          body: |
-            Replaces `public/population-field` with release [${{ steps.v.outputs.want }}](https://github.com/zzFernando/neuroevo-vis/releases/tag/${{ steps.v.outputs.want }}) of neuroevo-vis (checksum verified). Merging deploys it.
+        env:
+          TAG: ${{ steps.v.outputs.want }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A "$DEST"
+          git commit -m "population-field: $TAG" -m "Release https://github.com/$SRC/releases/tag/$TAG (checksum verified)."
+          git push origin HEAD:main || { git pull --rebase origin main && git push origin HEAD:main; }
+      - name: Deploy to production
+        if: steps.v.outputs.changed == 'true'
+        run: gh workflow run firebase-hosting-merge.yml --ref main
