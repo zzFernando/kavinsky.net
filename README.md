@@ -6,7 +6,7 @@ Personal research index for Fernando Kavinsky (Fernando Souza da Silveira). The 
 
 - `index.html` — homepage markup and metadata (Vite entry)
 - `src/` — `style.css` and `main.js`, bundled by Vite
-- `public/` — files copied as-is (images, `population-field`, 404, robots, sitemap)
+- `public/` — files copied as-is (images, `neuroevo-vis`, 404, robots, sitemap)
 - `404.html` — matching not-found page
 - `assets/images/` — published portraits, research figures, and project imagery
 - `firebase.json` — Firebase Hosting configuration and cache rules

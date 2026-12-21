@@ -1,5 +1,5 @@
-# Promotes a release of zzFernando/neuroevo-vis to public/population-field through a pull
-# request. The live version is the content of public/population-field/VERSION; merging the
+# Promotes a release of zzFernando/neuroevo-vis to public/neuroevo-vis through a pull
+# request. The live version is the content of public/neuroevo-vis/VERSION; merging the
 # pull request deploys it with the Firebase workflow. See docs/deploy.md in neuroevo-vis.
 name: Sync population-field
 
@@ -24,7 +24,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       SRC: zzFernando/neuroevo-vis
-      DEST: public/population-field
+      DEST: public/neuroevo-vis
       REQUESTED: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v7
@@ -55,8 +55,8 @@ jobs:
         with:
           branch: sync/population-field
           delete-branch: true
-          add-paths: public/population-field
+          add-paths: public/neuroevo-vis
           commit-message: "population-field: ${{ steps.v.outputs.want }}"
           title: "population-field: ${{ steps.v.outputs.want }}"
           body: |
-            Replaces `public/population-field` with release [${{ steps.v.outputs.want }}](https://github.com/zzFernando/neuroevo-vis/releases/tag/${{ steps.v.outputs.want }}) of neuroevo-vis (checksum verified). Merging deploys it.
+            Replaces `public/neuroevo-vis` with release [${{ steps.v.outputs.want }}](https://github.com/zzFernando/neuroevo-vis/releases/tag/${{ steps.v.outputs.want }}) of neuroevo-vis (checksum verified). Merging deploys it.
